@@ -1,4 +1,4 @@
-# Tugas12
+# Tugas13
 Nama Mahasiswa: Nazwa Salwa Adellia
 NPM : 2440304021
 Lokal : A1
@@ -24,26 +24,48 @@ AbsensiQR adalah platform web sistem absensi modern yang aman, praktis, dan resp
 
 ---
 
-## Tugas 12 - Authentication & Authorization (AbsensiQR)
+## Tugas 14 — Kualitas, Pengujian, dan Deployment
 
-### 1. Desain Level Akses & Role Matrix
-Aplikasi **AbsensiQR** membagi hak akses menjadi dua level peran terautentikasi (**Siswa/Mahasiswa** dan **Guru/Dosen**) serta pengguna publik (**Anonymous**):
+### Fitur Akhir
+- Autentikasi (register/login/logout) dengan peran Guru/Dosen dan Siswa/Mahasiswa
+- Guru: CRUD sesi, QR Code otomatis, search real-time, rekap kehadiran per sesi
+- Siswa: scan QR via kamera (`html5-qrcode`) atau input manual, statistik, riwayat terbarui otomatis
 
-| Endpoint / Fitur | Method | Anonymous (Belum Login) | Siswa/Mahasiswa (`role: siswa`) | Guru/Dosen (`role: guru`) |
-| :--- | :---: | :---: | :---: | :---: |
-| `/api/auth.php?action=register` | `POST` | ✅ `201 Created` | ✅ `201 Created` | ✅ `201 Created` |
-| `/api/auth.php?action=login` | `POST` | ✅ `200 OK` | ✅ `200 OK` | ✅ `200 OK` |
-| `/api/auth.php?action=logout` | `POST` | ✅ `200 OK` | ✅ `200 OK` | ✅ `200 OK` |
-| `/api/sesi.php` (Lihat & Cari Sesi) | `GET` | ✅ `200 OK` | ✅ `200 OK` | ✅ `200 OK` |
-| `/api/sesi.php` (Tambah Sesi QR) | `POST` | ❌ `401 Unauthorized` | ❌ `403 Forbidden` | ✅ `201 Created` |
-| `/api/sesi.php?id=...` (Edit Sesi QR) | `PUT` | ❌ `401 Unauthorized` | ❌ `403 Forbidden` | ✅ `200 OK` |
-| `/api/sesi.php?id=...` (Hapus Sesi QR) | `DELETE` | ❌ `401 Unauthorized` | ❌ `403 Forbidden` | ✅ `200 OK` |
+### Audit Lighthouse (Before–After)
+Diukur di Chrome DevTools (Lighthouse), halaman diakses lewat localhost.
 
-### 2. Keamanan Sesi & Password
-- **Password Hashing:** Menggunakan `password_hash(..., PASSWORD_BCRYPT)` saat registrasi dan `password_verify()` saat login.
-- **Session Security:** Menggunakan PHP Session dengan cookie `HttpOnly`, `SameSite=Lax`, serta `session_regenerate_id(true)` saat login untuk mencegah *Session Fixation*.
-- **Server-Side Authorization:** Validasi peran ditegakkan melalui helper `requireRole(['guru'])` di backend sebelum operasi penulisan database dieksekusi.
+| Halaman | Performance (After) | Accessibility (After) |
+|---|:-:|:-:|
+| index.html | 100 | 100 |
+| login.html | 100 | 100 |
+| dashboard-guru.html | 100 | 100 |
+| dashboard-siswa.html | 100 | 100 |
 
+**Catatan Before:** skor versi sebelum perbaikan tidak diukur ulang, sehingga
+perbandingan angka tidak disertakan. Perbaikan yang diterapkan dan dampaknya
+pada aksesibilitas/performa dicatat di `docs/CATATAN_PERBAIKAN.md`
+(atribut alt, label input, kontras warna, width/height gambar, meta description,
+skrip module/defer, dan perbaikan layout 320px).
+
+### Pengujian
+Lihat [TEST_PLAN.md](TEST_PLAN.md) (positive, negative, keamanan, dan regression 320px).
+
+### Continuous Integration
+Workflow `.github/workflows/php-lint.yml` menjalankan `php -l` pada seluruh file PHP, `composer validate`, dan `composer audit` pada setiap push/PR ke `main`.
+
+### URL Deployment
+- **Production/Staging:** https://absensiqr-pemweb-nazwa.fwh.is/
+- **Hosting:** InfinityFree (PHP 8.4, MySQL), upload lewat FTP (FileZilla)
+- **Health check:** https://absensiqr-pemweb-nazwa.fwh.is/api/health.php
+- **Tanggal deploy:** 27 November 2026
+
+### Catatan Hosting
+Hosting gratis InfinityFree memiliki batas 50.000 hit per hari dan menangguhkan akun
+yang tidak dikunjungi dalam jangka tertentu. Bukti pengujian tersimpan di `docs/bukti/`
+agar penilaian tidak bergantung pada situs yang sedang aktif.
+
+### Residual Risk
+Belum ada rate limiting pada login (brute force), dan token CSRF/sesi bergantung pada HTTPS di produksi.
 ## 💻 Cara Menjalankan Proyek di Server Lokal (Laragon)
 
 1. Pastikan aplikasi **Laragon** sudah berjalan (`Start All`)[cite: 36, 41].

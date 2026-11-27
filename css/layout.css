@@ -193,3 +193,18 @@ section {
     align-items: center;
   }
 }
+
+/* di components.css, ubah baris grid .cards-grid menjadi: */
+/* grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); */
+
+/* ===== Regression 320px: hindari horizontal scroll ===== */
+@media (max-width: 30rem) {
+  main { padding: var(--space-md); }
+  #beranda, #kontak, .auth-container { padding: 1.25rem; }
+  header h1 { font-size: 1.2rem; }
+  nav { gap: var(--space-sm); }
+  .btn-secondary { margin-left: 0; margin-top: var(--space-sm); }
+}
+
+html, body { overflow-wrap: anywhere; }
+

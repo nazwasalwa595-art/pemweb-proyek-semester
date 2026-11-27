@@ -64,3 +64,33 @@ html[data-theme="dark"] .auth-link {
 html[data-theme="dark"] .auth-link a {
   color: #38bdf8 !important;
 }
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card-sesi,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] dialog {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] select {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+html[data-theme="dark"] th { background-color: #334155 !important; color: #f8fafc !important; }
+html[data-theme="dark"] td, html[data-theme="dark"] caption, html[data-theme="dark"] .card-sesi h3 { color: #e2e8f0 !important; }
+html[data-theme="dark"] .link-danger { color: #fca5a5 !important; }
+html[data-theme="dark"] .stat strong { color: #38bdf8; }
+html[data-theme="dark"] .btn-secondary { color: #38bdf8; border-color: #38bdf8; }
+html[data-theme="dark"] .empty-msg { color: #94a3b8; }
+html[data-theme="dark"] .status-msg { background: #14532d; border-color: #166534; color: #dcfce7; }
+html[data-theme="dark"] .status-msg[data-type="error"] { background: #7f1d1d; border-color: #991b1b; color: #fee2e2; }
+html[data-theme="dark"] .error-summary { background: #7f1d1d; border-color: #991b1b; color: #fee2e2; }
+html[data-theme="dark"] #preview-container { background: #14532d; border-color: #166534; color: #dcfce7; }
+html[data-theme="dark"] #preview-container p { color: #dcfce7 !important; }
+html[data-theme="dark"] .error-msg { color: #fca5a5; }
+html[data-theme="dark"] .badge-hadir { background: #14532d; color: #dcfce7; }
+html[data-theme="dark"] .badge-izin  { background: #78350f; color: #fef3c7; }
+html[data-theme="dark"] .badge-sakit { background: #1e3a8a; color: #dbeafe; }

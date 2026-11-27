@@ -1,50 +1,48 @@
 <?php
 declare(strict_types=1);
 
-// Middleware Header JSON & CORS
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
 
 $method = $_SERVER['REQUEST_METHOD'];
-
-if ($method === 'OPTIONS') {
-    http_response_code(200);
-    exit;
-}
-
 $jsonFile = __DIR__ . '/../data/users.json';
 
-// 1. GET Method - Mengambil Daftar Saran/Masukan AbsensiQR
+// 1. GET - Daftar saran (tanpa email, demi privasi)
 if ($method === 'GET') {
     $data = [];
     if (file_exists($jsonFile)) {
-        $fileContent = file_get_contents($jsonFile);
-        $data = json_decode($fileContent, true) ?? [];
+        $data = json_decode((string)file_get_contents($jsonFile), true) ?? [];
     }
 
-    http_response_code(200); // 200 OK
+    $publik = array_map(
+        static fn(array $r): array => [
+            'id'         => $r['id'] ?? null,
+            'nama'       => $r['nama'] ?? '',
+            'saran'      => $r['saran'] ?? '',
+            'created_at' => $r['created_at'] ?? null,
+        ],
+        $data
+    );
+
+    http_response_code(200);
     echo json_encode([
         'success' => true,
         'message' => 'Data saran AbsensiQR berhasil dimuat',
-        'total' => count($data),
-        'data' => $data
+        'total'   => count($publik),
+        'data'    => $publik
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-// 2. POST Method - Menerima & Memvalidasi Saran Baru
+// 2. POST - Terima & validasi saran baru
 if ($method === 'POST') {
     try {
         $payload = json_decode(
-            file_get_contents('php://input'),
+            (string)file_get_contents('php://input'),
             true,
             512,
             JSON_THROW_ON_ERROR
         );
     } catch (JsonException $e) {
-        // Status 400 Bad Request (Format JSON Rusak/Invalid)
         http_response_code(400);
         echo json_encode([
             'success' => false,
@@ -62,14 +60,12 @@ if ($method === 'POST') {
         exit;
     }
 
-    // Normalisasi Input
     $nama  = trim((string)($payload['nama'] ?? ''));
     $email = trim((string)($payload['email'] ?? ''));
     $saran = trim((string)($payload['saran'] ?? ''));
 
-    // Validasi Business Rules (Minimal karakter & format email)
-    if (strlen($nama) < 3 || strlen($nama) > 100) {
-        http_response_code(422); // 422 Unprocessable Content
+    if (mb_strlen($nama) < 3 || mb_strlen($nama) > 100) {
+        http_response_code(422);
         echo json_encode([
             'success' => false,
             'error' => 'Nama wajib diisi minimal 3 karakter dan maksimal 100 karakter'
@@ -86,45 +82,46 @@ if ($method === 'POST') {
         exit;
     }
 
-    if (strlen($saran) < 10) {
+    if (mb_strlen($saran) < 10 || mb_strlen($saran) > 1000) {
         http_response_code(422);
         echo json_encode([
             'success' => false,
-            'error' => 'Saran terlalu pendek, minimal tuliskan 10 karakter'
+            'error' => 'Saran harus 10 sampai 1000 karakter'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
-    // Ambil Data Lama & Simpan Baru
     $currentData = [];
     if (file_exists($jsonFile)) {
-        $currentData = json_decode(file_get_contents($jsonFile), true) ?? [];
+        $currentData = json_decode((string)file_get_contents($jsonFile), true) ?? [];
     }
 
     $newItem = [
-        'id' => count($currentData) > 0 ? end($currentData)['id'] + 1 : 1,
-        'nama' => $nama,
-        'email' => $email,
-        'saran' => $saran,
+        'id'         => count($currentData) > 0 ? end($currentData)['id'] + 1 : 1,
+        'nama'       => $nama,
+        'email'      => $email,
+        'saran'      => $saran,
         'created_at' => date('Y-m-d H:i:s')
     ];
 
     $currentData[] = $newItem;
-    file_put_contents($jsonFile, json_encode($currentData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    file_put_contents(
+        $jsonFile,
+        json_encode($currentData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        LOCK_EX
+    );
 
-    // Response 201 Created
     http_response_code(201);
     echo json_encode([
         'success' => true,
         'message' => 'Saran Anda berhasil tersimpan di server AbsensiQR!',
-        'data' => $newItem
+        'data'    => ['id' => $newItem['id'], 'nama' => $nama, 'saran' => $saran]
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-// Method Tidak Didukung (Contoh: PUT/DELETE)
 header('Allow: GET, POST');
-http_response_code(405); // 405 Method Not Allowed
+http_response_code(405);
 echo json_encode([
     'success' => false,
     'error' => 'Method tidak diizinkan untuk endpoint saran'

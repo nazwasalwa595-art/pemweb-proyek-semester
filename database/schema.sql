@@ -32,3 +32,27 @@ CREATE TABLE IF NOT EXISTS `presensi` (
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`kelas_id`) REFERENCES `kelas`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. Sesi QR (dipakai api/sesi.php)
+CREATE TABLE IF NOT EXISTS `sesi_qr` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `nama_sesi` VARCHAR(100) NOT NULL,
+  `kode_qr` VARCHAR(50) NOT NULL UNIQUE,
+  `kategori` VARCHAR(50) NOT NULL,
+  `berlaku_sampai` DATETIME NOT NULL,
+  `created_by` INT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`created_by`) REFERENCES `users`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. Presensi per sesi QR (tabel kelas/presensi lama dibiarkan agar tidak merusak apa pun)
+CREATE TABLE IF NOT EXISTS `presensi_qr` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `sesi_id` INT NOT NULL,
+  `user_id` INT NOT NULL,
+  `status` ENUM('Hadir', 'Izin', 'Sakit') NOT NULL DEFAULT 'Hadir',
+  `waktu_absen` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY `uq_sesi_user` (`sesi_id`, `user_id`),
+  FOREIGN KEY (`sesi_id`) REFERENCES `sesi_qr`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -28,6 +28,27 @@ try {
             exit;
         }
 
+        if (!preg_match('/^[0-9]{8,18}$/', $username)) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Username harus berupa angka 8–18 digit'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if (!preg_match("/^[a-zA-Z\s.']{3,100}$/", $nama)) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Nama 3–100 karakter, hanya huruf, spasi, titik, atau petik'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Format email tidak valid'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+        if (strlen($password) < 6 || strlen($password) > 72) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => 'Kata sandi harus 6–72 karakter'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
         $roleLower = strtolower($rawPeran);
         $peran = (str_contains($roleLower, 'guru') || str_contains($roleLower, 'dosen')) ? 'Guru/Dosen' : 'Siswa/Mahasiswa';
 
@@ -45,7 +66,7 @@ try {
     }
 
     // ==========================================
-    // ACTION 2: LOGIN VIA DATABASE + SECURE SESSION
+    // ACTION 2: LOGIN VIA DATABASE + SECURE SESSION + CSRF TOKEN
     // ==========================================
     if ($action === 'login') {
         $username = trim((string)($input['username'] ?? ''));
@@ -68,17 +89,20 @@ try {
         $roleStr = strtolower($user['peran']);
         $role = (str_contains($roleStr, 'guru') || str_contains($roleStr, 'dosen')) ? 'guru' : 'siswa';
 
-        // Bentuk Session Aman di Server
         startSecureSession();
+        $_SESSION = [];
         session_regenerate_id(true);
         $_SESSION['user_id']  = (int)$user['id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role']     = $role;
 
+        $csrfToken = getCsrfToken();
+
         http_response_code(200);
         echo json_encode([
-            'success' => true,
-            'message' => 'Login berhasil',
+            'success'    => true,
+            'message'    => 'Login berhasil',
+            'csrf_token' => $csrfToken,
             'data' => [
                 'id'       => $user['id'],
                 'username' => $user['username'],
@@ -91,7 +115,7 @@ try {
     }
 
     // ==========================================
-    // ACTION 3: LOGOUT VIA POST (HAPUS SESSION & COOKIE)
+    // ACTION 3: LOGOUT VIA POST (VERIFIKASI CSRF)
     // ==========================================
     if ($action === 'logout') {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -99,6 +123,9 @@ try {
             echo json_encode(['success' => false, 'message' => 'Method logout harus POST'], JSON_UNESCAPED_UNICODE);
             exit;
         }
+
+        $csrfHeader = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($input['csrf_token'] ?? null);
+        verifyCsrfToken(is_string($csrfHeader) ? $csrfHeader : null);
 
         startSecureSession();
         $_SESSION = [];
@@ -126,6 +153,7 @@ try {
     echo json_encode(['success' => false, 'message' => 'Aksi autentikasi tidak valid'], JSON_UNESCAPED_UNICODE);
 
 } catch (Throwable $e) {
+    error_log('Auth API error: ' . $e->getMessage());
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Terjadi kesalahan server saat autentikasi'], JSON_UNESCAPED_UNICODE);
 }

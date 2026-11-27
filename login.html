@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Masuk ke AbsensiQR, sistem absensi QR Code untuk guru, dosen, siswa, dan mahasiswa.">
   <title>Masuk - AbsensiQR</title>
+  <link rel="icon" href="data:,">
 
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -13,21 +15,20 @@
 <body>
 
   <header>
-    <a href="#main">Lewati ke konten utama</a>
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
     <img src="logo_absensiqr.png" alt="Logo AbsensiQR">
     <h1>Absensi<span>QR</span></h1>
     <nav aria-label="Navigasi Utama">
       <a href="index.html#beranda">Beranda</a>
       <a href="login.html" class="nav-btn-login">Masuk</a>
       <a href="register.html">Daftar</a>
-      <button id="theme-toggle" type="button" aria-label="Ganti Tema">🌙</button>
+      <button id="theme-toggle" type="button" aria-label="Ganti Tema" aria-pressed="false">🌙</button>
     </nav>
   </header>
 
   <main id="main">
     <section class="auth-container">
-      
-      <!-- Kolom Kiri: Informasi -->
+
       <article class="auth-info">
         <h2>Masuk ke AbsensiQR</h2>
         <p>Silakan masukkan Username (NIM/NIP berupa angka saja) dan kata sandi Anda.</p>
@@ -36,22 +37,21 @@
         </figure>
       </article>
 
-      <!-- Kolom Kanan: Form Login -->
       <article class="auth-form-box">
         <p id="login-summary" class="error-summary" aria-live="polite"></p>
 
         <form id="form-login" action="#" method="POST" novalidate>
-          
-          <!-- Login menggunakan Username (Hanya Angka) -->
+
           <p>
             <label for="login-username">Username (NIM / NIP) *</label>
-            <input 
-              id="login-username" 
-              name="username" 
-              type="text" 
-              inputmode="numeric" 
-              placeholder="Masukkan angka NIM / NIP" 
-              required 
+            <input
+              id="login-username"
+              name="username"
+              type="text"
+              inputmode="numeric"
+              autocomplete="username"
+              placeholder="Masukkan angka NIM / NIP"
+              required
               aria-describedby="err-login-username"
             >
             <span id="err-login-username" class="error-msg" aria-live="polite"></span>
@@ -59,11 +59,11 @@
 
           <p>
             <label for="login-password">Kata Sandi *</label>
-            <input id="login-password" name="password" type="password" placeholder="Masukkan kata sandi" required aria-describedby="err-login-password">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required aria-describedby="err-login-password">
             <span id="err-login-password" class="error-msg" aria-live="polite"></span>
           </p>
 
-          <button type="submit" id="btn-submit-login">Masuk</button>
+          <button type="submit" id="btn-submit-login" class="btn-primary">Masuk</button>
         </form>
 
         <p class="auth-link">

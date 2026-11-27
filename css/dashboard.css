@@ -1,0 +1,316 @@
+/* ==========================================================================
+   css/dashboard.css - Tampilan Dashboard Guru/Dosen & Siswa/Mahasiswa
+   Muat PALING AKHIR (setelah dark-mode.css) agar dark mode ikut tertimpa benar.
+   Hanya memakai selector id seksi dashboard, jadi index/login/register tidak berubah.
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+
+#profil-guru, #profil-siswa, #buat-sesi, #rekap, #kehadiran, #scan-qr, #riwayat {
+  margin-bottom: var(--space-xl);
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- Header dashboard ---------- */
+header h1 small {
+  font-size: 0.55em;
+  font-weight: 500;
+  color: inherit;
+}
+
+nav a.link-danger:hover { background-color: #fee2e2; color: #991b1b; }
+
+@media (min-width: 48rem) {
+  header:has(#btn-logout) {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+}
+
+/* ---------- Pesan status (toast) ---------- */
+.status-msg {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 30;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Judul tiap seksi ---------- */
+#buat-sesi > h2, #rekap > h2, #kehadiran > h2, #scan-qr > h2, #riwayat > h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  border-left: 4px solid var(--primary);
+  padding-left: 0.75rem;
+  margin-bottom: var(--space-md);
+  color: var(--text-dark);
+}
+
+/* ---------- Kartu profil ---------- */
+#profil-siswa { display: flex; flex-direction: column; gap: 1rem; }
+
+#profil-guru .card, #profil-siswa .card {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.75rem 2rem;
+}
+
+#profil-guru .card h2, #profil-siswa .card h2 {
+  color: #ffffff;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+#profil-meta { color: #e0e7ff; font-size: 0.95rem; }
+
+/* ---------- Statistik kehadiran ---------- */
+#profil-siswa .stats-grid { margin-top: 0; }
+
+.stat {
+  border-top: 4px solid var(--border);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.stat span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stat:nth-child(1) { border-top-color: #475569; }
+.stat:nth-child(2) { border-top-color: #16a34a; }
+.stat:nth-child(3) { border-top-color: #d97706; }
+.stat:nth-child(4) { border-top-color: #2563eb; }
+.stat:nth-child(1) strong { color: #0f172a; }
+.stat:nth-child(2) strong { color: #166534; }
+.stat:nth-child(3) strong { color: #92400e; }
+.stat:nth-child(4) strong { color: #1e40af; }
+
+/* ---------- Kotak form & kartu kamera ---------- */
+#buat-sesi .saran-form-box,
+#rekap .saran-form-box,
+#kehadiran .saran-form-box,
+#scan-qr .saran-form-box,
+#scan-qr .saran-info {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem 2rem;
+}
+
+#rekap .saran-form-box, #kehadiran .saran-form-box { margin-bottom: 1rem; }
+
+/* Label, input, select */
+:is(#buat-sesi, #rekap, #kehadiran, #scan-qr, #modal-edit-sesi) label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+:is(#buat-sesi, #rekap, #kehadiran, #scan-qr, #modal-edit-sesi) :is(input, select) {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.95rem;
+  background-color: var(--surface);
+  color: var(--text-dark);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+:is(#buat-sesi, #rekap, #kehadiran, #scan-qr, #modal-edit-sesi) :is(input, select):focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Pembungkus <p> berisi label + input */
+#form-buat-sesi p, #form-edit-sesi p, #form-scan-absensi p,
+#rekap .saran-form-box p, #kehadiran .saran-form-box p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+}
+
+#form-edit-sesi, #form-scan-absensi {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Form buat sesi: 2 kolom di desktop */
+#form-buat-sesi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+#form-buat-sesi > button { justify-self: start; }
+
+@media (min-width: 48rem) {
+  #form-buat-sesi { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  #form-buat-sesi > button { grid-column: 1 / -1; }
+}
+
+/* Tombol di dalam kotak form */
+#buat-sesi button[type="submit"], #form-scan-absensi button[type="submit"] { align-self: flex-start; }
+#kehadiran .btn-secondary, #scan-qr .btn-secondary, dialog .btn-secondary { margin: 0; }
+#kehadiran .saran-form-box button { align-self: flex-start; }
+
+.btn-primary:hover, .btn-secondary:hover { box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); }
+.btn-secondary:hover { background-color: #eff6ff; }
+
+/* Info rekap */
+#rekap-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Kartu sesi ---------- */
+.card-sesi {
+  border-left: 4px solid var(--primary);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-sesi:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.2); }
+.card-sesi p { font-size: 0.9rem; color: var(--text-muted); }
+.card-sesi .card-actions { margin-top: auto; padding-top: 0.75rem; }
+
+.btn-edit, .btn-delete { transition: filter 0.2s; }
+.btn-edit:hover, .btn-delete:hover { filter: brightness(0.9); }
+.btn-qr { background-color: #0f766e; color: #ffffff; }
+
+/* ---------- Kamera & scan (siswa) ---------- */
+#scan-qr { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+#scan-qr > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+
+#scan-qr .saran-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: stretch;
+}
+#scan-qr .saran-info h3 { color: var(--text-dark); font-size: 1.15rem; }
+#scan-qr .saran-info figure { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin: 0; }
+#scan-qr .saran-info figure img { max-width: 180px; height: auto; }
+#scan-qr .saran-info p { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0; }
+
+#qr-reader { border-radius: var(--radius-sm); overflow: hidden; }
+#qr-reader:empty {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+#qr-reader:empty::before { content: "Kamera belum aktif"; }
+
+#scan-info { min-height: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+
+@media (min-width: 48rem) {
+  #scan-qr { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Tabel ---------- */
+.table-wrap { box-shadow: var(--shadow); }
+th { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+tbody tr:nth-child(even) { background-color: #f8fafc; }
+tbody tr:hover { background-color: #eff6ff; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- Dialog (Edit & QR) ---------- */
+dialog { box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.35); }
+dialog[open] { animation: dialog-masuk 0.2s ease-out; }
+dialog h3 { color: var(--text-dark); font-size: 1.25rem; }
+dialog form { display: flex; flex-direction: column; gap: 1rem; }
+dialog .dialog-actions { margin: 0.5rem 0 0; padding: 0; }
+
+#modal-qr { text-align: center; }
+#qr-canvas {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+}
+#qr-kode { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.9rem; color: var(--text-muted); }
+
+@keyframes dialog-masuk {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Layar kecil (320px) ---------- */
+@media (max-width: 30rem) {
+  #buat-sesi .saran-form-box, #rekap .saran-form-box, #kehadiran .saran-form-box,
+  #scan-qr .saran-form-box, #scan-qr .saran-info { padding: 1.25rem; }
+  #profil-guru .card, #profil-siswa .card { padding: 1.25rem; }
+  dialog { padding: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================================
+   DARK MODE untuk komponen dashboard
+   (!important dipakai karena dark-mode.css memakai !important pada selector setara)
+   ========================================================================== */
+html[data-theme="dark"] :is(#profil-guru, #profil-siswa) .card {
+  background: linear-gradient(135deg, #1e3a8a, #0f172a) !important;
+  border: 1px solid #334155 !important;
+}
+html[data-theme="dark"] :is(#profil-guru, #profil-siswa) .card h2 { color: #ffffff !important; }
+html[data-theme="dark"] #profil-meta { color: #e2e8f0 !important; }
+
+html[data-theme="dark"] :is(#buat-sesi, #rekap, #kehadiran, #scan-qr) .saran-form-box,
+html[data-theme="dark"] #scan-qr .saran-info {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+html[data-theme="dark"] #scan-qr .saran-info h3 { color: #38bdf8 !important; }
+
+html[data-theme="dark"] .input-hint { color: #94a3b8; }
+html[data-theme="dark"] header h1 small { color: #cbd5e1 !important; }
+
+html[data-theme="dark"] .card-sesi { border-left-color: #38bdf8 !important; }
+html[data-theme="dark"] .card-sesi p { color: #cbd5e1 !important; }
+html[data-theme="dark"] .btn-secondary:hover { background-color: #334155; }
+
+html[data-theme="dark"] .stat span { color: #cbd5e1 !important; }
+html[data-theme="dark"] .stat:nth-child(1) strong { color: #e2e8f0; }
+html[data-theme="dark"] .stat:nth-child(2) strong { color: #86efac; }
+html[data-theme="dark"] .stat:nth-child(3) strong { color: #fcd34d; }
+html[data-theme="dark"] .stat:nth-child(4) strong { color: #93c5fd; }
+html[data-theme="dark"] .stat { border-top-color: #475569 !important; }
+html[data-theme="dark"] .stat:nth-child(2) { border-top-color: #22c55e !important; }
+html[data-theme="dark"] .stat:nth-child(3) { border-top-color: #f59e0b !important; }
+html[data-theme="dark"] .stat:nth-child(4) { border-top-color: #3b82f6 !important; }
+
+html[data-theme="dark"] #rekap-info {
+  background: #172554;
+  border-color: #1e40af;
+  color: #dbeafe !important;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) { background-color: #243247; }
+html[data-theme="dark"] tbody tr:hover { background-color: #334155; }
+
+html[data-theme="dark"] dialog h3 { color: #38bdf8 !important; }
+html[data-theme="dark"] #qr-kode,
+html[data-theme="dark"] #scan-info,
+html[data-theme="dark"] #qr-reader:empty { color: #cbd5e1 !important; border-color: #475569; }
+html[data-theme="dark"] nav a.link-danger:hover { background-color: #7f1d1d !important; color: #fee2e2 !important; }

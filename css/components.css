@@ -241,7 +241,7 @@ footer h2 span {
 /* Layout Grid Kartu Sesi / Rekap */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
   margin-top: 1.25rem;
   width: 100%;
@@ -306,3 +306,68 @@ dialog::backdrop {
   background: rgba(15, 23, 42, 0.5);
   backdrop-filter: blur(2px);
 }
+
+/* ===== Tugas 14: komponen dashboard ===== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow);
+}
+
+.link-danger { color: #b91c1c; font-weight: 700; }
+
+.status-msg {
+  padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: var(--space-md);
+  background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-weight: 600;
+}
+.status-msg[data-type="error"] { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+.empty-msg { color: var(--text-muted); font-style: italic; }
+
+.card-actions { flex-wrap: wrap; }
+.btn-qr { background-color: #0f766e; }
+
+.dialog-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; list-style: none; margin-top: 1rem; }
+dialog h3 { margin-bottom: 1rem; }
+dialog figure { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+canvas { max-width: 100%; height: auto; }
+.btn-secondary { cursor: pointer; background-color: transparent; font-size: 1rem; }
+
+/* Tombol submit login/register */
+#btn-submit-login, #btn-submit-register {
+  padding: 0.75rem 1.75rem; background-color: var(--primary); color: #fff;
+  border: none; border-radius: var(--radius-sm); font-weight: 600; font-size: 1rem; cursor: pointer;
+}
+#btn-submit-login:hover, #btn-submit-register:hover { background-color: var(--primary-hover); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Tabel */
+.table-wrap {
+  overflow-x: auto; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); margin-top: 1rem;
+}
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+th, td { padding: 0.65rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { background: #f1f5f9; color: var(--text-dark); }
+
+/* Badge status */
+.badge { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+.badge-hadir { background: #dcfce7; color: #166534; }
+.badge-izin  { background: #fef3c7; color: #78350f; }
+.badge-sakit { background: #dbeafe; color: #1e3a8a; }
+
+/* Statistik */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 1rem; margin-top: 1rem; }
+.stat {
+  display: flex; flex-direction: column; align-items: center; margin: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;
+}
+.stat strong { font-size: 1.75rem; color: var(--primary); }
+
+#qr-reader { width: 100%; max-width: 360px; margin-inline: auto; }

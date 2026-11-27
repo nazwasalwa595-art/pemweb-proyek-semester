@@ -79,3 +79,24 @@ export function validateLoginForm(data) {
 
   return errors;
 }
+
+/**
+ * Validasi Form Saran (index.html)
+ */
+export function validateSaranForm(data) {
+  const errors = {};
+  const namaRegex = /^[a-zA-Z\s.']+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!data.nama) errors.nama = 'Nama wajib diisi.';
+  else if (data.nama.length < 3 || data.nama.length > 100) errors.nama = 'Nama harus 3–100 karakter.';
+  else if (!namaRegex.test(data.nama)) errors.nama = 'Nama hanya boleh berupa huruf, spasi, titik (.), atau petik (\').';
+
+  if (!data.email) errors.email = 'Email wajib diisi.';
+  else if (!emailRegex.test(data.email)) errors.email = 'Format email tidak valid (contoh: user@domain.com).';
+
+  if (!data.saran) errors.saran = 'Saran wajib diisi.';
+  else if (data.saran.length < 10) errors.saran = 'Saran minimal 10 karakter.';
+
+  return errors;
+}
