@@ -1,4 +1,4 @@
-# Skenario Rehearsal Demo Individual (±6 menit)
+# Skenario Rehearsal Demo Individual
 
 **Persiapan:** dua jendela browser (Guru & Siswa/mode incognito), kamera aktif, DevTools siap, data uji bersih, internet stabil (QR dimuat dari CDN).
 
@@ -14,5 +14,4 @@
 | 5:00 | Kualitas | Lighthouse 100, 320px, GitHub Actions hijau, `/api/health.php` |
 | 5:30 | Penutup | Residual risk, rilis `v1.0.0-rc1`, riwayat commit |
 
-**Rencana cadangan:** kamera gagal → input manual; internet putus → tunjukkan rekaman/tangkapan layar di `docs/bukti/`.
-**Catatan latihan:** ☐ latihan 1 (durasi …) ☐ latihan 2 (durasi …) — tulis perbaikan yang dilakukan.
+
