@@ -14,8 +14,7 @@
 | 03/10/2026 | Gemini | Menyamakan lebar `#kontak` dengan bagian lain | `max-width: 72rem; margin-inline: auto;` + media query desktop | Dicek di browser |
 | 03/10/2026 | Gemini | Kata "QR Code" pindah ke baris bawah pada beranda | `<span>` pada `<h2>` + `display: block;` | Dicek di browser |
 | 03/10/2026 | Gemini | Validasi nama: huruf, spasi, titik, petik | Regex `/^[a-zA-Z\s.']+$/` di `js/utils.js` | Diuji input valid/tidak valid |
-| (isi) | Claude | Pemindaian proyek & penyempurnaan Tugas 14 (TEST_PLAN, CI, README) | (isi keputusan yang Anda ambil) | ( saya menjalankan TC-01..TC-20 dijalankan manual) |
-| 08/12/2026 | Claude | Tugas 15: rencana release candidate, README/API docs/user guide, release notes, bukti keamanan, refactor `respond()` | Dokumen disusun; `respond()` dipindah ke `helpers/response.php` | Menjalankan ulang TC-07..TC-13 dan membaca diff sebelum commit |
+| 27/11/2026 | Claude | Pemindaian proyek dan penyempurnaan Tugas 14 (TEST_PLAN, CI, README) | Memakai saran struktur TEST_PLAN dan workflow CI, sebagian saya ubah sesuai proyek | Menjalankan TC-01 sampai TC-20 secara manual di Laragon dan Thunder Client |
 
 ---
 
