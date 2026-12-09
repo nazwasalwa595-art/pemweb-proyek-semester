@@ -1,20 +1,26 @@
 # AI Usage Log (Catatan Penggunaan AI)
 
-**Nama Proyek:** AbsensiQR - Sistem Absensi Digital  
-**Repository:** `pemweb-proyek-semester`  
-**Asisten AI:** Gemini  
+**Nama Proyek:** AbsensiQR - Sistem Absensi Digital
+**Repository:** `pemweb-proyek-semester`
+**Asisten AI:** Gemini, Claude (Anthropic)
 
 ---
 
 ## Tabel Ringkasan Interaksi AI
 
-| Tanggal | Alat AI | Prompt / Pertanyaan Utama | Hasil / Keputusan yang Diambil |
-| :---: | :---: | :--- | :--- |
-| **03/10/2026** | Gemini | "memindahkan kotak hijau hasil submit saran agar muncul di sisi kiri di bawah gambar" | Mengubah struktur HTML pada `<section id="kontak">` dengan memindahkan `#preview-container` ke dalam `<article class="saran-info">` agar berada di kolom kiri. |
-| **03/10/2026** | Gemini | "mungkin bisa aturkan bagian cssnya saja agar lebar presisinya disamakan sama yang lain" | Memperbarui atribut `max-width: 72rem;` dan `margin-inline: auto;` pada `#kontak` serta menyelaraskan `@media (min-width: 48rem)` untuk tampilan desktop. |
-| **03/10/2026** | Gemini | "tampilan berandanya untuk tulisan QR nya di bagian bawah saja" | Membungkus frasa "QR Code" di dalam tag `<span>` pada elemen `<h2>` di `#beranda` dan menambahkan CSS `display: block;` agar kata tersebut berpindah ke baris bawahnya. |
-| **03/10/2026** | Gemini | "mana untuk nama hanya boleh huruf, spasi, titik (.), dan petik (')" | Menambahkan ekspresi reguler (*Regex*) `/^[a-zA-Z\s.']+$/` pada fungsi `validateFormSaran()` di `js/utils.js` untuk memvalidasi penulisan nama yang benar. |
+| Tanggal | Alat AI | Prompt / Pertanyaan Utama | Hasil / Keputusan | Verifikasi mandiri |
+| :---: | :---: | :--- | :--- | :--- |
+| 03/10/2026 | Gemini | Memindahkan kotak hijau hasil submit saran ke sisi kiri di bawah gambar | `#preview-container` dipindah ke `<article class="saran-info">` | Dicek di browser |
+| 03/10/2026 | Gemini | Menyamakan lebar `#kontak` dengan bagian lain | `max-width: 72rem; margin-inline: auto;` + media query desktop | Dicek di browser |
+| 03/10/2026 | Gemini | Kata "QR Code" pindah ke baris bawah pada beranda | `<span>` pada `<h2>` + `display: block;` | Dicek di browser |
+| 03/10/2026 | Gemini | Validasi nama: huruf, spasi, titik, petik | Regex `/^[a-zA-Z\s.']+$/` di `js/utils.js` | Diuji input valid/tidak valid |
+| (isi) | Claude | Pemindaian proyek & penyempurnaan Tugas 14 (TEST_PLAN, CI, README) | (isi keputusan yang Anda ambil) | ( saya menjalankan TC-01..TC-20 dijalankan manual) |
+| 08/12/2026 | Claude | Tugas 15: rencana release candidate, README/API docs/user guide, release notes, bukti keamanan, refactor `respond()` | Dokumen disusun; `respond()` dipindah ke `helpers/response.php` | Menjalankan ulang TC-07..TC-13 dan membaca diff sebelum commit |
+
 ---
 
 ## Refleksi Penggunaan AI
-Penggunaan AI (Gemini) pada pengerjaan Tugas 6 berfungsi sebagai penasihat perancangan struktur HTML5 semantik tanpa tag `<div>`, membantu merajut aturan validasi bisnis berbasis *JavaScript Regular Expression*, serta membantu pemecahan masalah (*troubleshooting*) tata letak responsif CSS Grid. Setiap solusi yang diberikan telah diverifikasi dan diuji secara mandiri melalui browser[cite: 38, 41].
+AI dipakai sebagai penasihat struktur HTML5 semantik tanpa `<div>`, perancangan validasi, troubleshooting CSS Grid,
+serta penyusunan dokumentasi dan perencanaan rilis. Semua keluaran AI dibaca, diuji sendiri di browser/Thunder Client,
+dan diubah bila tidak sesuai. Klaim pada dokumen (mis. status Pass) hanya saya tulis setelah menjalankan pengujiannya sendiri.
+Bagian yang tidak diserahkan ke AI: pengujian akhir di situs live, review kode teman, dan verifikasi riwayat commit.
