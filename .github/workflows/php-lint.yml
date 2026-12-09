@@ -1,0 +1,31 @@
+name: PHP Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Lint seluruh file PHP (kecuali vendor)
+        run: find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Validasi composer.json
+        run: composer validate --no-check-publish
+
+      - name: Install dependensi
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Audit dependensi
+        run: composer audit
