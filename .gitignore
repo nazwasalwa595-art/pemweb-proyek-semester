@@ -1,4 +1,5 @@
 /vendor/
 .env
 .DS_Store
-Thumbs.dbdatabase/database.sql
+Thumbs.db
+database/database.sql
