@@ -3,17 +3,12 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/helpers/auth.php';
+require_once dirname(__DIR__) . '/helpers/response.php';
 
 date_default_timezone_set('Asia/Makassar'); // WITA, sama dengan input datetime-local guru
 
 header('Content-Type: application/json; charset=utf-8');
 
-function respond(int $status, array $body): never
-{
-    http_response_code($status);
-    echo json_encode($body, JSON_UNESCAPED_UNICODE);
-    exit;
-}
 
 try {
     $method = $_SERVER['REQUEST_METHOD'];

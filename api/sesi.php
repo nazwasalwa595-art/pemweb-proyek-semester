@@ -3,15 +3,9 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/helpers/auth.php';
+require_once dirname(__DIR__) . '/helpers/response.php';
 
 header('Content-Type: application/json; charset=utf-8');
-
-function respond(int $status, array $body): never
-{
-    http_response_code($status);
-    echo json_encode($body, JSON_UNESCAPED_UNICODE);
-    exit;
-}
 
 function normalizeDeadline(string $value): ?string
 {
